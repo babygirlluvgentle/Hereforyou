@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Letter For You ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255,255,255,.7),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #f8dfd7,
+            #ead6c7 45%,
+            #f5e7d9
+        );
+
+    color: #684b45;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.magic-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bokeh {
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.35);
+
+    filter: blur(3px);
+
+    animation:
+        floatBokeh 8s infinite ease-in-out;
+}
+
+.b1 {
+    left: 5%;
+    top: 20%;
+}
+
+.b2 {
+    left: 80%;
+    top: 15%;
+
+    width: 55px;
+    height: 55px;
+
+    animation-delay: 2s;
+}
+
+.b3 {
+    left: 70%;
+    top: 75%;
+
+    width: 110px;
+    height: 110px;
+
+    animation-delay: 4s;
+}
+
+.b4 {
+    left: 15%;
+    top: 80%;
+
+    width: 50px;
+    height: 50px;
+
+    animation-delay: 1s;
+}
+
+@keyframes floatBokeh {
+
+    0%,100% {
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .35;
+    }
+
+    50% {
+        transform:
+            translateY(-40px)
+            scale(1.2);
+
+        opacity: .7;
+    }
+
+}
+
+
+/* =========================
+   RAINBOW
+========================= */
+
+.rainbow {
+
+    position: fixed;
+
+    width: 550px;
+    height: 275px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:
+        550px 550px 0 0;
+
+    background:
+
+        radial-gradient(
+            ellipse at center bottom,
+
+            transparent 0 38%,
+
+            rgba(255,170,170,.12)
+            39% 43%,
+
+            rgba(255,210,130,.12)
+            44% 48%,
+
+            rgba(255,240,150,.12)
+            49% 53%,
+
+            rgba(180,240,190,.12)
+            54% 58%,
+
+            rgba(160,210,255,.12)
+            59% 63%,
+
+            transparent 64%
+        );
+
+    opacity: .8;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+#intro {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+.intro-box {
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.small-title {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-style: italic;
+
+    font-size: 18px;
+
+    letter-spacing: 2px;
+
+    color: #8d6960;
+}
+
+.intro-title {
+
+    font-family:
+        "Sacramento",
+        cursive;
+
+    font-size:
+        clamp(50px,12vw,90px);
+
+    color: #7e4d4c;
+
+    margin:
+        5px 0 30px;
+}
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope {
+
+    width:
+        min(330px,85vw);
+
+    height: 220px;
+
+    margin: auto;
+
+    position: relative;
+
+    background: #f2dfc8;
+
+    box-shadow:
+        0 20px 50px
+        rgba(91,55,45,.2);
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition:
+        transform .5s ease;
+}
+
+.envelope:hover {
+
+    transform:
+        translateY(-8px)
+        rotate(-1deg);
+}
+
+.envelope::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            transparent 49%,
+            #e4c9ae 50%
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 55%
+        );
+}
+
+.envelope::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            35deg,
+            transparent 49%,
+            #e8cfb5 50%
+        );
+
+    clip-path:
+        polygon(
+            0 100%,
+            50% 45%,
+            100% 100%
+        );
+}
+
+.envelope-text {
+
+    position: absolute;
+
+    top: 35px;
+
+    left: 0;
+    right: 0;
+
+    z-index: 3;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 15px;
+
+    font-style: italic;
+
+    color: #7c5750;
+}
+
+
+/* =========================
+   WAX SEAL
+========================= */
+
+.wax {
+
+    position: absolute;
+
+    z-index: 5;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 30%,
+            #d87576,
+            #9b4147 65%,
+            #783038
+        );
+
+    box-shadow:
+
+        inset -5px -8px 10px
+        rgba(70,0,0,.2),
+
+        0 6px 12px
+        rgba(70,30,20,.2);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #f8d9ce;
+
+    font-size: 27px;
+
+    transition:
+        transform .5s ease,
+        opacity .5s ease;
+}
+
+.wax::before {
+    content: "♥";
+}
+
+.envelope.open .wax {
+
+    transform:
+        translate(-50%,-50%)
+        scale(1.4)
+        rotate(20deg);
+
+    opacity: 0;
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+.hint {
+
+    margin-top: 25px;
+
+    font-family:
+        "Itim",
+        cursive;
+
+    font-size: 18px;
+
+    color: #89675f;
+}
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+#password-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    background:
+        rgba(73,43,38,.45);
+
+    backdrop-filter:
+        blur(8px);
+}
+
+.password-box {
+
+    width:
+        min(360px,88vw);
+
+    background:
+        #fff8ed;
+
+    border-radius: 25px;
+
+    padding:
+        35px 25px;
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 70px
+        rgba(55,30,20,.3);
+
+    animation:
+        pop .5s ease;
+}
+
+@keyframes pop {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.8);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+
+}
+
+.fingerprint {
+
+    font-size: 55px;
+
+    margin-bottom: 5px;
+}
+
+.password-box h2 {
+
+    font-family:
+        "Sacramento",
+        cursive;
+
+    font-size: 45px;
+
+    margin: 5px 0;
+
+    color: #804c50;
+}
+
+.password-box p {
+
+    font-family:
+        "Itim",
+        cursive;
+
+    font-size: 17px;
+}
+
+#code {
+
+    width: 100%;
+
+    border:
+        1px solid #dfc3b4;
+
+    background:
+        #fffdf8;
+
+    border-radius: 14px;
+
+    padding: 14px;
+
+    text-align: center;
+
+    font-size: 20px;
+
+    letter-spacing: 7px;
+
+    outline: none;
+
+    color: #714a47;
+}
+
+#unlock {
+
+    margin-top: 15px;
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background:
+        #a95f65;
+
+    color: white;
+
+    font-family:
+        "Itim",
+        cursive;
+
+    font-size: 19px;
+
+    cursor: pointer;
+}
+
+#error {
+
+    color: #b04d58;
+
+    font-family:
+        "Itim",
+        cursive;
+
+    margin-top: 12px;
+
+    min-height: 22px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .envelope {
+        height: 200px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="magic-bg">
+
+    <div class="rainbow"></div>
+
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+
+</div>
+
+
+<!-- =========================
+     INTRO
+========================= -->
+
+<section id="intro">
+
+    <div class="intro-box">
+
+        <div class="small-title">
+            for my man ♡
+        </div>
+
+        <div class="intro-title">
+            Tap Tap
+        </div>
+
+
+        <div
+            class="envelope"
+            id="envelope"
+        >
+
+            <div class="envelope-text">
+                Click here, my gentleman...
+            </div>
+
+            <div class="wax"></div>
+
+        </div>
+
+
+        <div class="hint">
+            ♡ แตะตราประทับเพื่อเปิดจดหมาย ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PASSWORD
+========================= -->
+
+<section id="password-screen">
+
+    <div class="password-box">
+
+        <div class="fingerprint">
+            ☝🏻
+        </div>
+
+        <h2>
+            wait ...
+        </h2>
+
+        <p>
+            ก่อนจะอ่านจดหมาย<br>
+            กรอกรหัสลับด้วยนะคะ ♡
+        </p>
+
+
+        <input
+            id="code"
+            type="password"
+            maxlength="8"
+            placeholder="••••"
+        >
+
+
+        <button id="unlock">
+            Unlock my letter ♡
+        </button>
+
+
+        <div id="error"></div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+const correctCode = "1604";
+
+
+const envelope =
+    document.getElementById("envelope");
+
+const passwordScreen =
+    document.getElementById("password-screen");
+
+const codeInput =
+    document.getElementById("code");
+
+const unlock =
+    document.getElementById("unlock");
+
+const error =
+    document.getElementById("error");
+
+
+/* =========================
+   OPEN ENVELOPE
+========================= */
+
+envelope.addEventListener(
+    "click",
+    () => {
+
+        envelope.classList.add("open");
+
+
+        setTimeout(
+            () => {
+
+                passwordScreen.style.display =
+                    "flex";
+
+                codeInput.focus();
+
+            },
+            700
+        );
+
+    }
+);
+
+
+/* =========================
+   CHECK PASSWORD
+========================= */
+
+function checkPassword() {
+
+
+    if (
+        codeInput.value === correctCode
+    ) {
+
+        error.textContent = "";
+
+
+        passwordScreen.style.opacity =
+            "0";
+
+
+        setTimeout(
+            () => {
+
+                /*
+                 * ไปยังหน้าจดหมายจริง
+                 */
+
+                window.location.href =
+                    "read.html";
+
+            },
+            600
+        );
+
+
+    } else {
+
+
+        error.textContent =
+            "รหัสไม่ถูกต้องนะกั๊บ ♡ ลองใหม่อีกครั้ง";
+
+
+        codeInput.value = "";
+
+
+        codeInput.animate(
+
+            [
+                {
+                    transform:
+                        "translateX(0)"
+                },
+
+                {
+                    transform:
+                        "translateX(-8px)"
+                },
+
+                {
+                    transform:
+                        "translateX(8px)"
+                },
+
+                {
+                    transform:
+                        "translateX(0)"
+                }
+            ],
+
+            {
+                duration: 350
+            }
+
+        );
+
+    }
+
+}
+
+
+unlock.addEventListener(
+    "click",
+    checkPassword
+);
+
+
+codeInput.addEventListener(
+    "keydown",
+    (e) => {
+
+        if(e.key === "Enter") {
+
+            checkPassword();
+
+        }
+
+    }
+);
+
+
+</script>
+
+</body>
+</html>
